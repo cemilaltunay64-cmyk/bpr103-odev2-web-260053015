@@ -1,4 +1,4 @@
-export const API_ADRESI = "https://BURAYA-GERCEK-ADRESI-YAPISTIR.onrender.com";
+export const API_ADRESI = "https://bpr103-odev2-api-260053015.onrender.com";
 
 export const KATEGORILER = [
   { deger: "kahve", etiket: "Kahve" },
