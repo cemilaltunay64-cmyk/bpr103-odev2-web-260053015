@@ -1,4 +1,4 @@
-export const API_ADRESI = "http://localhost:3000";
+export const API_ADRESI = "https://BURAYA-RENDER-ADRESINI-YAPISTIR.onrender.com";
 
 export const KATEGORILER = [
   { deger: "kahve", etiket: "Kahve" },

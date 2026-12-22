@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kıyı Kafe — Sipariş Sistemi</title>
+    <script type="module" crossorigin src="./assets/index-5xfkYSIr.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CYX9EKD3.css">
+  </head>
+  <body>
+    <header class="ust-bilgi">
+      <div class="konteyner ust-ic">
+        <div class="marka">
+          <h1>Kıyı Kafe</h1>
+          <p class="alt-yazi">Menü, Masa Siparişi ve Yönetim</p>
+        </div>
+        <nav class="sekmeler" aria-label="Bölüm seçimi">
+          <button type="button" id="sekme-musteri-btn" class="sekme-btn secili">Müşteri</button>
+          <button type="button" id="sekme-yonetim-btn" class="sekme-btn">Yönetim</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="konteyner">
+      <section id="bolum-musteri" class="sekme-icerik">
+        <div class="musteri-duzen">
+          <div class="menu-alani">
+            <div class="panel">
+              <div class="panel-baslik">
+                <h2>Menü</h2>
+                <p id="doviz-bilgi" class="kucuk-yazi"></p>
+              </div>
+
+              <div id="doviz-uyari" class="uyari-kutu gizli"></div>
+
+              <div class="filtre-alani">
+                <div id="kategori-butonlari" class="buton-grup"></div>
+
+                <form id="arama-form" class="arama-form">
+                  <label for="arama-girdi" class="gizli-etiket">Ürün ara</label>
+                  <input
+                    type="search"
+                    id="arama-girdi"
+                    placeholder="Ürün adı veya açıklama ara..."
+                  />
+                  <button type="submit" id="arama-btn">Ara</button>
+                </form>
+
+                <div class="filtre-satir">
+                  <label class="onay-etiket">
+                    <input type="checkbox" id="filtre-vejetaryen" />
+                    Yalnızca vejetaryen
+                  </label>
+                  <label class="onay-etiket">
+                    <input type="checkbox" id="filtre-stokta" />
+                    Yalnızca stokta olanlar
+                  </label>
+                  <div class="sirala-grup">
+                    <button type="button" id="sirala-artan-btn" class="ikincil-btn">Fiyat: Artan</button>
+                    <button type="button" id="sirala-azalan-btn" class="ikincil-btn">Fiyat: Azalan</button>
+                  </div>
+                </div>
+              </div>
+
+              <p id="istek-yolu" class="istek-yolu">İstek: /api/urunler</p>
+              <div id="menu-durum" class="durum-alani"></div>
+              <div id="urun-listesi" class="urun-izgara"></div>
+            </div>
+          </div>
+
+          <aside class="yan-panel">
+            <section class="panel">
+              <h2>Sepet</h2>
+              <div id="sepet-listesi" class="sepet-listesi"></div>
+              <p id="sepet-toplam" class="sepet-toplam"></p>
+              <p class="kucuk-yazi">Kesin tutar sipariş onayında gösterilir.</p>
+
+              <form id="siparis-form" class="form-dikey" novalidate>
+                <div class="alan">
+                  <label for="masa-no">Masa Numarası (1-30)</label>
+                  <input type="number" id="masa-no" placeholder="Örn: 5" />
+                </div>
+                <button type="submit" id="siparis-gonder-btn" class="ana-btn">Siparişi gönder</button>
+              </form>
+
+              <div id="siparis-sonuc" class="sonuc-kutusu gizli"></div>
+            </section>
+
+            <section class="panel">
+              <h2>Siparişimi takip et</h2>
+              <form id="takip-form" class="takip-form" novalidate>
+                <div class="alan">
+                  <label for="takip-id">Sipariş Numarası</label>
+                  <input type="number" id="takip-id" placeholder="Örn: 1" />
+                </div>
+                <button type="submit" id="takip-btn">Sorgula</button>
+              </form>
+              <div id="takip-sonuc" class="durum-alani"></div>
+            </section>
+          </aside>
+        </div>
+      </section>
+
+      <section id="bolum-yonetim" class="sekme-icerik gizli">
+        <div class="panel">
+          <div class="panel-baslik">
+            <h2>İstatistikler</h2>
+            <button type="button" id="istatistik-yenile-btn" class="ikincil-btn">Yenile</button>
+          </div>
+          <div id="istatistik-durum" class="durum-alani"></div>
+          <div id="istatistik-kartlari" class="istatistik-izgara"></div>
+        </div>
+
+        <div class="yonetim-duzen">
+          <section class="panel">
+            <h2 id="urun-form-baslik">Yeni Ürün Ekle</h2>
+            <div id="urun-form-mesaj" class="sonuc-kutusu gizli"></div>
+            <form id="urun-form" class="form-dikey" novalidate>
+              <div class="alan">
+                <label for="urun-ad">Ürün Adı</label>
+                <input type="text" id="urun-ad" placeholder="2-40 karakter" />
+              </div>
+
+              <div class="alan">
+                <label for="urun-kategori">Kategori</label>
+                <select id="urun-kategori">
+                  <option value="kahve">Kahve</option>
+                  <option value="soguk-icecek">Soğuk İçecek</option>
+                  <option value="tatli">Tatlı</option>
+                  <option value="atistirmalik">Atıştırmalık</option>
+                </select>
+              </div>
+
+              <div class="alan">
+                <label for="urun-fiyat">Fiyat (TL)</label>
+                <input type="number" id="urun-fiyat" placeholder="1-2000 tam sayı" />
+              </div>
+
+              <div class="alan">
+                <label for="urun-aciklama">Açıklama</label>
+                <textarea id="urun-aciklama" rows="3" placeholder="En fazla 200 karakter"></textarea>
+              </div>
+
+              <div class="onay-satir">
+                <label class="onay-etiket">
+                  <input type="checkbox" id="urun-vejetaryen" />
+                  Vejetaryen
+                </label>
+                <label class="onay-etiket">
+                  <input type="checkbox" id="urun-stokta" checked />
+                  Stokta
+                </label>
+              </div>
+
+              <div class="buton-grup">
+                <button type="submit" id="urun-kaydet-btn" class="ana-btn">Ekle</button>
+                <button type="button" id="urun-vazgec-btn" class="ikincil-btn">Vazgeç</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="panel">
+            <div class="panel-baslik">
+              <h2>Ürün Listesi</h2>
+              <button type="button" id="yonetim-urun-yenile-btn" class="ikincil-btn">Yenile</button>
+            </div>
+            <div id="yonetim-urun-durum" class="durum-alani"></div>
+            <div id="yonetim-urun-listesi" class="yonetim-liste"></div>
+          </section>
+        </div>
+
+        <section class="panel">
+          <div class="panel-baslik">
+            <h2>Sipariş Paneli</h2>
+            <button type="button" id="siparis-yenile-btn" class="ikincil-btn">Yenile</button>
+          </div>
+          <div id="siparis-filtre-butonlari" class="buton-grup"></div>
+          <div id="siparis-panel-durum" class="durum-alani"></div>
+          <div id="siparis-listesi" class="siparis-izgara"></div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="alt-bilgi">
+      <div class="konteyner">
+        <p id="kimlik-satiri">BPR103 Ödev 2 | Cemil Altunay | 260053015</p>
+      </div>
+    </footer>
+
+  </body>
+</html>
